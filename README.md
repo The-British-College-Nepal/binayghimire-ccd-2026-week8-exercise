@@ -3,40 +3,32 @@
 **The British College Nepal (Leeds Beckett University) · Sudan Pudasaini**
 
 ```
-Progress: [████████████░░░░░░] Step 2 of 3 (In Progress)
+Progress: [██████████████████] Step 3 of 3 (Final Step)
 ```
 
 ---
 
-## 🎉 Step 1 Complete! Now Implement `POST /api/calculate` & History Tracking
+## 🚀 Step 3: Deploy Your Full REST API to AWS Elastic Beanstalk
 
----
+### 1. Build the Deployable JAR
+```bash
+mvn -f calculator-api/pom.xml clean package
+```
+Locate `calculator-api/target/calculator-api-1.0.0.jar`.
 
-## 📝 Step 2: Implement `POST` + History & Test `RestApiClient`
+### 2. Deploy to AWS Elastic Beanstalk (Corretto 21)
+1. **AWS Console → Elastic Beanstalk → Create application / environment**.
+2. **Platform:** `Java` → `Corretto 21 running on 64bit Amazon Linux 2023`.
+3. **Presets:** `Single instance (free tier eligible)` · **Upload:** `calculator-api-1.0.0.jar`.
+4. Once healthy, run `java -cp calculator-client/src RestApiClient` against `http://<your-eb-domain>` and verify `POST /api/calculate` and `GET /api/history` live on AWS!
+5. **Clean up:** Terminate the Elastic Beanstalk environment and delete the application.
 
-1. Pull `main` and create your Step 2 branch:
+### 3. Record Evidence & Push
+1. Replace all `TODO` items in [`AWS_DEPLOYMENT.md`](AWS_DEPLOYMENT.md).
+2. Commit and push to `main`:
    ```bash
-   git pull origin main
-   git checkout -b feature/step2-post-history
-   ```
-2. In [`CalculatorService.java`](calculator-api/src/main/java/com/ccd/api/service/CalculatorService.java), implement `computeAndRecord(...)` so it computes the result, creates a `CalculationResponse`, appends it to `history`, and returns it.
-3. In [`CalculatorController.java`](calculator-api/src/main/java/com/ccd/api/controller/CalculatorController.java), implement `@PostMapping("/api/calculate")`:
-   * Return `ResponseEntity.status(HttpStatus.CREATED).body(resp)` (`201 Created`).
-   * Return `400 Bad Request` (`Map.of("error", ex.getMessage())`) on `IllegalArgumentException`.
-4. Run all tests and compile the client:
-   ```bash
-   mvn -f calculator-api/pom.xml test
-   javac calculator-client/src/RestApiClient.java
-   ```
-5. **Live Local Smoke Test (two terminals):**
-   * Terminal 1: `mvn -f calculator-api/pom.xml spring-boot:run`
-   * Terminal 2: `java -cp calculator-client/src RestApiClient`
-6. **Commit, Merge to `main` & Push:**
-   ```bash
-   git add calculator-api/
-   git commit -m "feat(step2): add POST /api/calculate and history endpoints"
-   git checkout main
-   git merge feature/step2-post-history
+   git add AWS_DEPLOYMENT.md
+   git commit -m "docs(step3): record Week 8 AWS Elastic Beanstalk evidence"
    git push origin main
    ```
-7. Pull `main` after GitHub Actions passes to unlock **Step 3 (AWS Deployment)**!
+3. Pull `main` when Actions completes!
