@@ -13,9 +13,22 @@ public class CalculatorService {
     private final List<CalculationResponse> history = Collections.synchronizedList(new ArrayList<>());
 
     public double compute(String operation, double a, double b) {
-        // TODO (Step 1): Support "add", "subtract", "multiply", "divide" (throw IllegalArgumentException if b == 0),
-        // and "power" (Math.pow(a, b)). Throw IllegalArgumentException for unknown operations.
-        throw new UnsupportedOperationException("TODO: implement compute()");
+        if (operation == null) {
+            throw new IllegalArgumentException("Unknown operation: null");
+        }
+        return switch (operation) {
+            case "add" -> a + b;
+            case "subtract" -> a - b;
+            case "multiply" -> a * b;
+            case "divide" -> {
+                if (b == 0) {
+                    throw new IllegalArgumentException("Division by zero is not allowed");
+                }
+                yield a / b;
+            }
+            case "power" -> Math.pow(a, b);
+            default -> throw new IllegalArgumentException("Unknown operation: " + operation);
+        };
     }
 
     public CalculationResponse computeAndRecord(String operation, double a, double b) {

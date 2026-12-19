@@ -29,10 +29,12 @@ public class CalculatorController {
             @PathVariable String operation,
             @RequestParam double a,
             @RequestParam double b) {
-        // TODO (Step 1): Call service.compute(operation, a, b) and return HTTP 200 JSON CalculationResponse.
-        // Return HTTP 400 Bad Request with Map.of("error", ex.getMessage()) on IllegalArgumentException.
-        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED)
-                .body(Map.of("error", "TODO: implement GET /api/{operation}"));
+        try {
+            double result = service.compute(operation, a, b);
+            return ResponseEntity.ok(new CalculationResponse(operation, a, b, result));
+        } catch (IllegalArgumentException ex) {
+            return ResponseEntity.badRequest().body(Map.of("error", ex.getMessage()));
+        }
     }
 
     @PostMapping("/api/calculate")
