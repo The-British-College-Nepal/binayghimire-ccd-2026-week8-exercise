@@ -3,51 +3,40 @@
 **The British College Nepal (Leeds Beckett University) · Sudan Pudasaini**
 
 ```
-Progress: [██████░░░░░░░░░░░░] Step 1 of 3 (In Progress)
+Progress: [████████████░░░░░░] Step 2 of 3 (In Progress)
 ```
 
 ---
 
-> [!IMPORTANT]
-> ### 🏷️ Repository Creation & Naming Convention
-> 1. Click **"Use this template"** ➡️ **"Create a new repository"**.
-> 2. **Owner:** **`The-British-College-Nepal`** (or your own GitHub account).
-> 3. **Repository Name:**
->    ```text
->    <your-name>-ccd-2026-week8-exercise
->    ```
-> 4. **Visibility:** **Public** → click **"Create repository"**, then clone:
->    ```bash
->    git clone https://github.com/The-British-College-Nepal/<your-name>-ccd-2026-week8-exercise.git
->    cd <your-name>-ccd-2026-week8-exercise
->    ```
+## 🎉 Step 1 Complete! Now Implement `POST /api/calculate` & History Tracking
 
 ---
 
-## 🎯 Lab Overview
-In this lab, you build a complete **RESTful Java 21 + Spring Boot** service supporting `GET`, `POST`, and `DELETE`, pair it with a Java `HttpClient` application, and deploy it to **AWS Elastic Beanstalk (Corretto 21)**.
+## 📝 Step 2: Implement `POST` + History & Test `RestApiClient`
 
----
-
-## 📝 Step 1: Implement Core Calculator Operations (`GET /api/{operation}`)
-
-1. Run `./start_exercise.sh` (or switch to `feature/step1-core-rest`).
-2. Open [`CalculatorService.java`](calculator-api/src/main/java/com/ccd/api/service/CalculatorService.java) and implement `compute(String operation, double a, double b)`:
-   * Support `"add"`, `"subtract"`, `"multiply"`, `"divide"` (throw `IllegalArgumentException` if `b == 0`), and `"power"` (`Math.pow(a, b)`).
-   * Throw `IllegalArgumentException("Unknown operation: " + operation)` for anything else.
-3. Open [`CalculatorController.java`](calculator-api/src/main/java/com/ccd/api/controller/CalculatorController.java) and implement `@GetMapping("/api/{operation}")`:
-   * Return `ResponseEntity.ok(new CalculationResponse(operation, a, b, result))`.
-   * Catch `IllegalArgumentException` and return `ResponseEntity.badRequest().body(Map.of("error", ex.getMessage()))`.
-4. **Test locally:**
+1. Pull `main` and create your Step 2 branch:
    ```bash
-   mvn -f calculator-api/pom.xml test -Dtest=Step1CoreApiTest
+   git pull origin main
+   git checkout -b feature/step2-post-history
    ```
-5. **Commit, Merge to `main` & Push:**
+2. In [`CalculatorService.java`](calculator-api/src/main/java/com/ccd/api/service/CalculatorService.java), implement `computeAndRecord(...)` so it computes the result, creates a `CalculationResponse`, appends it to `history`, and returns it.
+3. In [`CalculatorController.java`](calculator-api/src/main/java/com/ccd/api/controller/CalculatorController.java), implement `@PostMapping("/api/calculate")`:
+   * Return `ResponseEntity.status(HttpStatus.CREATED).body(resp)` (`201 Created`).
+   * Return `400 Bad Request` (`Map.of("error", ex.getMessage())`) on `IllegalArgumentException`.
+4. Run all tests and compile the client:
+   ```bash
+   mvn -f calculator-api/pom.xml test
+   javac calculator-client/src/RestApiClient.java
+   ```
+5. **Live Local Smoke Test (two terminals):**
+   * Terminal 1: `mvn -f calculator-api/pom.xml spring-boot:run`
+   * Terminal 2: `java -cp calculator-client/src RestApiClient`
+6. **Commit, Merge to `main` & Push:**
    ```bash
    git add calculator-api/
-   git commit -m "feat(step1): implement GET /api/{operation} endpoints"
+   git commit -m "feat(step2): add POST /api/calculate and history endpoints"
    git checkout main
-   git merge feature/step1-core-rest
+   git merge feature/step2-post-history
    git push origin main
    ```
-6. Pull `main` after GitHub Actions passes to unlock **Step 2**!
+7. Pull `main` after GitHub Actions passes to unlock **Step 3 (AWS Deployment)**!
