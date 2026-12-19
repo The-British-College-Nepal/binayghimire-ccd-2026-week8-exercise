@@ -32,8 +32,10 @@ public class CalculatorService {
     }
 
     public CalculationResponse computeAndRecord(String operation, double a, double b) {
-        // TODO (Step 2): Compute result via compute(), create CalculationResponse, add to history, and return it.
-        throw new UnsupportedOperationException("TODO: implement computeAndRecord()");
+        double result = compute(operation, a, b);
+        CalculationResponse response = new CalculationResponse(operation, a, b, result);
+        history.add(response);
+        return response;
     }
 
     public List<CalculationResponse> getHistory() {

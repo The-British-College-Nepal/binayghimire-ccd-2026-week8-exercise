@@ -39,10 +39,13 @@ public class CalculatorController {
 
     @PostMapping("/api/calculate")
     public ResponseEntity<?> calculatePost(@RequestBody CalculationRequest request) {
-        // TODO (Step 2): Call service.computeAndRecord(request.getOperation(), request.getA(), request.getB())
-        // Return HTTP 201 Created with the CalculationResponse, or HTTP 400 on IllegalArgumentException.
-        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED)
-                .body(Map.of("error", "TODO: implement POST /api/calculate"));
+        try {
+            CalculationResponse resp = service.computeAndRecord(
+                    request.getOperation(), request.getA(), request.getB());
+            return ResponseEntity.status(HttpStatus.CREATED).body(resp);
+        } catch (IllegalArgumentException ex) {
+            return ResponseEntity.badRequest().body(Map.of("error", ex.getMessage()));
+        }
     }
 
     @GetMapping("/api/history")
